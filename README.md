@@ -16,7 +16,7 @@ Notes to self:
   header and footer, leave it alone.
 - `assets/figures.js` draws the figure in the right margin of the home page.
   A different one is picked on each visit; the list is at the top of that
-  file. To turn it off, delete its `<script>` line at the bottom of
+  file, with the settings for how faint and slow it is. To turn it off, delete its `<script>` line at the bottom of
   `index.html`.
 - PDFs go in `files/` (cv.pdf, msc-thesis.pdf). A photo at
   `assets/portrait.jpg` shows on the home page if present
