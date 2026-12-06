@@ -38,3 +38,21 @@ const SITE = {
     if (t) document.documentElement.dataset.theme = t;
   } catch (e) {}
 })();
+
+// Tells the browser the page colour, so that phone toolbars and the margins
+// beside the notch match the page in light and in dark. Leave as is.
+(function () {
+  var meta = document.createElement("meta");
+  meta.name = "theme-color";
+  document.head.appendChild(meta);
+  function paint() {
+    meta.content = getComputedStyle(document.documentElement)
+      .getPropertyValue("--paper").trim();
+  }
+  paint();
+  new MutationObserver(paint).observe(document.documentElement,
+    { attributes: true, attributeFilter: ["data-theme"] });
+  try {
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+  } catch (e) {}
+})();
