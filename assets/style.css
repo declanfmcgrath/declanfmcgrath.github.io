@@ -369,3 +369,15 @@ body[data-page="home"] .hero { margin-bottom: 0; }
 }
 #bg-grip.dragging { cursor: grabbing; }
 @media (max-width: 1280px) { #bg, #bg-grip { display: none; } }
+
+/* ---------- phones in landscape: let the page paint into the margins beside the notch ---------- */
+html { background: var(--paper); }
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+.wrap {
+  padding-left: max(1.4rem, env(safe-area-inset-left));
+  padding-right: max(1.4rem, env(safe-area-inset-right));
+}
