@@ -368,4 +368,4 @@ body[data-page="home"] .hero { margin-bottom: 0; }
   touch-action: none;
 }
 #bg-grip.dragging { cursor: grabbing; }
-@media (max-width: 1040px) { #bg, #bg-grip { display: none; } }
+@media (max-width: 1280px) { #bg, #bg-grip { display: none; } }
