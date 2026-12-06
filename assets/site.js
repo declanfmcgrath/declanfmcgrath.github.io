@@ -2,24 +2,35 @@
 // Sections switched off in SITE.sections disappear from the nav everywhere.
 
 (function () {
+  // Items with an "anchor" are sections of the home page; items with an
+  // "href" are pages of their own.
   const NAV_ITEMS = [
-    { key: "home",     label: "About",    href: "index.html",    always: true },
-    { key: "papers",   label: "Papers",   href: "papers.html" },
-    { key: "notes",    label: "Writing & Talks", href: "notes.html" },
-    { key: "cv",       label: "CV",       href: "cv.html" },
-    { key: "teaching", label: "Teaching", href: "teaching.html" },
-    { key: "misc",     label: "Misc",     href: "misc.html" },
+    { key: "home",     label: "About",           anchor: "top", always: true },
+    { key: "research", label: "Research",        anchor: "research" },
+    { key: "notes",    label: "Writing & Talks", anchor: "writing" },
+    { key: "teaching", label: "Teaching",        anchor: "teaching" },
+    { key: "papers",   label: "Papers",          href: "papers.html" },
+    { key: "cv",       label: "CV",              href: "cv.html" },
+    { key: "misc",     label: "Misc",            href: "misc.html" },
   ];
 
   const page = document.body.dataset.page || "home";
+  const onHome = page === "home";
 
   // ----- header -----
   const header = document.createElement("header");
-  const links = NAV_ITEMS
-    .filter(item => item.always || SITE.sections[item.key])
-    .map(item =>
-      `<a href="${item.href}"${item.key === page ? ' class="current"' : ""}>${item.label}</a>`)
-    .join("");
+  const shown = NAV_ITEMS.filter(item => item.always || SITE.sections[item.key]);
+  const link = item => {
+    if (item.anchor) {
+      const href = onHome ? `#${item.anchor}`
+        : (item.anchor === "top" ? "index.html" : `index.html#${item.anchor}`);
+      return `<a href="${href}"${onHome ? ` data-spy="${item.anchor}"` : ""}>${item.label}</a>`;
+    }
+    return `<a href="${item.href}"${item.key === page ? ' class="current"' : ""}>${item.label}</a>`;
+  };
+  const sections = shown.filter(item => item.anchor).map(link).join("");
+  const pages = shown.filter(item => item.href).map(link).join("");
+  const links = sections + (pages ? '<span class="nav-sep"></span>' + pages : "");
 
   header.innerHTML =
     `<div class="wrap header-inner">
@@ -65,10 +76,29 @@
      </div>`;
   document.body.append(footer);
 
-  // ----- hide research section on home if toggled off -----
-  if (!SITE.sections.research) {
-    document.querySelectorAll("[data-section='research']")
-      .forEach(el => el.remove());
+  // ----- hide home-page sections that are toggled off -----
+  document.querySelectorAll("[data-section]").forEach(el => {
+    if (!SITE.sections[el.dataset.section]) el.remove();
+  });
+
+  // ----- home page: underline the section being read -----
+  const spies = [...header.querySelectorAll("nav a[data-spy]")]
+    .map(a => ({ a, el: document.getElementById(a.dataset.spy) }))
+    .filter(s => s.el);
+  if (spies.length) {
+    const spy = () => {
+      const y = window.scrollY + header.offsetHeight + 90;
+      let cur = 0;
+      spies.forEach((s, i) => {
+        if (s.el.getBoundingClientRect().top + window.scrollY <= y) cur = i;
+      });
+      if (window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4) cur = spies.length - 1;
+      spies.forEach((s, i) => s.a.classList.toggle("current", i === cur));
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("resize", spy);
+    spy();
   }
 
   // ----- contact row (home page) -----
