@@ -13,7 +13,7 @@
 </head>
 <body data-page="home">
 
-<main class="wrap">
+<main class="wrap" id="top">
 
   <div class="hero">
     <div class="hero-text">
@@ -35,16 +35,106 @@
          onerror="this.remove()">
   </div>
 
-  <div data-section="research">
+  <!-- Each section below can be switched off in config.js (sections: ...). -->
+
+  <section class="block" id="research" data-section="research">
     <h2>Research</h2>
     <p>I am currently interested in <em>calibrated geometry and gauge theory
       on manifolds with special holonomy</em>.</p>
-    <p>My MSc thesis, <em>Special Holonomy and Ricci-Flat Metrics</em>, is on
-      the <a href="notes.html">writing page</a>.</p>
-  </div>
+  </section>
+
+  <section class="block" id="writing" data-section="notes">
+    <h2>Writing &amp; talks</h2>
+
+    <!-- Template for a note — copy, uncomment and edit:
+
+    <div class="entry">
+      <div class="title">Title of the note</div>
+      <div class="meta">Month 2027</div>
+      <p class="desc">What the note covers.</p>
+      <div class="links"><a href="files/note.pdf">PDF</a></div>
+    </div>
+
+    -->
+
+    <div class="entry">
+      <div class="title">Special Holonomy and Ricci-Flat Metrics</div>
+      <div class="meta">MSc thesis, Imperial College London &middot; 2026 &middot; supervised by Prof. Simon Donaldson</div>
+      <p class="desc">In this thesis we focus on the following question: when a
+        family of manifolds with special metrics degenerates, what does the
+        metric look like near the singularities?</p>
+      <details class="abstract">
+        <summary>Read the full abstract</summary>
+        <p class="desc">A natural setting in which to study this question is
+          that of manifolds with so-called special holonomy. We provide the
+          background in Riemannian and complex
+          geometry needed to discuss Yau&rsquo;s theorem, which provides the
+          existence theory for Calabi&ndash;Yau metrics. In real dimension four
+          the Calabi&ndash;Yau condition is equivalent to the existence of a
+          closed triple of two-forms, and we give a complete proof of this
+          equivalence, following an outline of Donaldson. The
+          Gibbons&ndash;Hawking construction generates such triples from
+          positive harmonic functions on open subsets of &#8477;<sup>3</sup>;
+          importantly for this thesis it produces the Eguchi&ndash;Hanson
+          metric, which can be understood to model the simplest kind of
+          singularity, known as an ordinary double point. We compute the
+          curvature of an arbitrary Gibbons&ndash;Hawking metric in closed form,
+          following Donaldson, and for the Eguchi&ndash;Hanson metric determine
+          the behaviour at infinity. We then show that the curvature energy
+          density of a Gibbons&ndash;Hawking metric is the divergence of an
+          explicit vector field on &#8477;<sup>3</sup>, and compute the energy
+          of the A<sub>k</sub> spaces as a flux. Finally, we outline the use of
+          the Eguchi&ndash;Hanson metric in gluing constructions: the Kummer
+          construction, and Joyce&rsquo;s construction of the first compact
+          G<sub>2</sub>-manifolds.</p>
+      </details>
+      <div class="links"><a href="files/msc-thesis.pdf">PDF</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="talk-row">
+        <div>
+          <div class="title">An Introduction to Special Holonomy</div>
+          <div class="meta">UCL/KCL Junior Geometry Seminar &middot; 27 October 2026</div>
+          <p class="desc">An introductory talk: connections and parallel
+            transport, Berger&rsquo;s classification, Calabi&ndash;Yau metrics,
+            and the exceptional case of G<sub>2</sub>.</p>
+          <div class="links">
+            <a href="files/special-holonomy-talk.pdf">Slides</a>
+            <a href="https://www.youtube.com/watch?v=1_RarLeBQQI">Recording</a>
+          </div>
+        </div>
+        <a class="talk-still" href="https://www.youtube.com/watch?v=1_RarLeBQQI"
+           aria-label="Watch the recording on YouTube">
+          <img src="https://i.ytimg.com/vi/1_RarLeBQQI/maxresdefault.jpg"
+               alt="Lecture still from the talk" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="teaching" data-section="teaching">
+    <h2>Teaching</h2>
+
+    <!-- Template for a teaching entry — copy, uncomment and edit:
+
+    <div class="entry">
+      <div class="title">Module code — Module name</div>
+      <div class="meta">Teaching assistant &middot; King's College London &middot; Autumn 2026</div>
+      <p class="desc">Problem classes and marking. Office hours: Tuesdays 2–3pm.</p>
+    </div>
+
+    -->
+
+    <div class="entry">
+      <div class="title"><span style="color:var(--accent)">5CCM221A</span> &mdash; Real Analysis</div>
+      <div class="meta">Graduate teaching assistant &middot; King&rsquo;s College London &middot; Autumn term 2026</div>
+    </div>
+  </section>
 
 </main>
 
 <script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
 </body>
 </html>
