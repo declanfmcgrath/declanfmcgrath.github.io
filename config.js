@@ -17,14 +17,15 @@ const SITE = {
 
   // ------------------------------------------------------------
   //  Toggle sections on/off here. Set a section to false and it
-  //  disappears from the navigation on every page. (The page file
-  //  still exists, so you can switch it back on at any time.)
+  //  disappears from the navigation on every page, and from the home
+  //  page if it lives there. (Nothing is deleted, so you can switch
+  //  it back on at any time.)
   // ------------------------------------------------------------
   sections: {
-    research: true,   // part of the home page
+    research: true,   // "Research" section of the home page
     papers:   false,  // papers.html — switch on with your first preprint
-    notes:    true,   // notes.html
-    teaching: true,   // teaching.html
+    notes:    true,   // "Writing & talks" section of the home page
+    teaching: true,   // "Teaching" section of the home page
     cv:       true,   // cv.html
     misc:     true,   // misc.html — anything that fits nowhere else
   },
