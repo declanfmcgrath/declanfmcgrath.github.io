@@ -321,3 +321,51 @@ footer a:hover { color: var(--accent); }
   .talk-row { flex-direction: column; gap: 0.9rem; }
   .talk-still { flex-basis: auto; width: 100%; max-width: 360px; }
 }
+
+/* ---------- one-page home: pinned header and sections ---------- */
+header { position: sticky; top: 0; z-index: 20; }
+
+.nav-sep { width: 1px; height: 0.95rem; background: var(--rule-strong); }
+
+main, footer { position: relative; z-index: 1; }
+#top { scroll-margin-top: 12rem; }
+
+.block {
+  scroll-margin-top: 8.2rem;      /* clears the pinned header */
+  border-top: 1px solid var(--rule);
+  padding-top: 2.3rem;
+  margin-top: 2.4rem;
+}
+.block > h2 { margin-top: 0; }
+body[data-page="home"] .hero { margin-bottom: 0; }
+
+@media (max-width: 560px) {
+  header { position: static; }
+  .nav-sep { display: none; }
+  .block { scroll-margin-top: 1rem; }
+}
+
+/* ---------- margin figure on the home page (assets/figures.js) ---------- */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  /* fades out before it reaches the text column */
+  -webkit-mask-image: linear-gradient(to right, transparent calc(50% + 21rem), #000 calc(50% + 27rem));
+          mask-image: linear-gradient(to right, transparent calc(50% + 21rem), #000 calc(50% + 27rem));
+}
+#bg-grip {
+  position: fixed;
+  top: 7.5rem;
+  bottom: 0;
+  right: 0;
+  left: calc(50% + 24rem);
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+}
+#bg-grip.dragging { cursor: grabbing; }
+@media (max-width: 1040px) { #bg, #bg-grip { display: none; } }
