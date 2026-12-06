@@ -14,9 +14,9 @@ Notes to self:
   section of the home page. Leave them in place.
 - Colours are at the top of `assets/style.css`. `assets/site.js` builds the
   header and footer, leave it alone.
-- `assets/figures.js` draws the figure in the right margin of the home page.
-  A different one is picked on each visit; the list is at the top of that
-  file, with the settings for how faint and slow it is. To turn it off, delete its `<script>` line at the bottom of
-  `index.html`.
+- `assets/figures.js` draws a figure in the right margin of the home page.
+  It is switched off at present. To turn it back on, add the line
+  `<script src="assets/figures.js"></script>` after the `site.js` line at the
+  bottom of `index.html`.
 - PDFs go in `files/` (cv.pdf, msc-thesis.pdf). A photo at
   `assets/portrait.jpg` shows on the home page if present
