@@ -27,6 +27,76 @@
 
   -->
 
+  <h2>Figures</h2>
+
+  <p class="desc" style="color: var(--ink-soft);">Some shapes I like. Each one moves while your pointer is on it; drag to turn it.</p>
+
+  <div class="figs" id="figs">
+    <figure class="fig" data-k="geodesic"><canvas></canvas><figcaption><b>Ellipsoid geodesic</b><span>A single geodesic on an ellipsoid with three different axes. It never closes up; it weaves a belt between two lines of curvature.</span></figcaption></figure>
+    <figure class="fig" data-k="costa"><canvas></canvas><figcaption><b>Costa’s surface</b><span>A complete embedded minimal surface with the shape of a torus and three ends.</span></figcaption></figure>
+    <figure class="fig" data-k="hopf"><canvas></canvas><figcaption><b>Hopf fibration</b><span>The three-sphere, filled by circles. Any two of them are linked.</span></figcaption></figure>
+    <figure class="fig" data-k="enneper"><canvas></canvas><figcaption><b>Enneper’s surface</b><span>A minimal surface given by cubic polynomials, unfurling until it passes through itself.</span></figcaption></figure>
+    <figure class="fig" data-k="helicoid"><canvas></canvas><figcaption><b>Helicoid ↔ catenoid</b><span>One bends into the other without stretching, and every surface on the way is minimal.</span></figcaption></figure>
+    <figure class="fig" data-k="csf"><canvas></canvas><figcaption><b>Curve shortening flow</b><span>A curve moving by its curvature, with time drawn as height. It rounds off and shrinks to a point.</span></figcaption></figure>
+  </div>
+
+  <h2>Things to play with</h2>
+
+  <div class="plays">
+    <section class="play wide" id="play-csf">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>Draw a curve and let it go</h3>
+        <p class="play-how">Draw any closed loop. Every point then moves inwards at a speed equal to the curvature there. However tangled the loop, so long as it does not cross itself, it unwinds, turns round, and vanishes in a point (Gage and Hamilton, Grayson). Its area falls at one fixed rate, 2&pi;, whatever its shape.</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><button class="toy-btn" data-do="spiral">Spiral</button><button class="toy-btn" data-do="clear">Clear</button></div>
+      </div>
+    </section>
+    <section class="play" id="play-film">
+      <canvas tabindex="0" aria-label="Soap film between two rings. Left and right arrow keys move the rings."></canvas>
+      <div class="play-body">
+        <h3>A soap film that snaps</h3>
+        <p class="play-how">The film between two rings is a catenoid. Drag a ring to pull them apart and watch the neck. Drag anywhere else to turn it, or fling it to leave it spinning.</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><button class="toy-btn" data-do="dip">Dip again</button></div>
+      </div>
+    </section>
+    <section class="play" id="play-neck">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>Will the neck pinch?</h3>
+        <p class="play-how">Under mean curvature flow a surface moves inwards at a speed equal to its mean curvature. Squeeze the neck, let go, and see which wins: the neck closing, or the whole thing shrinking away. Try to find the borderline. The shape turns if you drag it.</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><label for="neck-w">Neck</label>
+          <span class="play-slide"><input id="neck-w" type="range" min="0.15" max="1" step="0.005" value="0.4"><span class="play-tries"></span></span>
+          <button class="toy-btn" data-do="go">Let go</button></div>
+        <p class="play-key"><i class="pinch"></i>pinched<i class="ok"></i>survived</p>
+      </div>
+    </section>
+    <section class="play" id="play-hopf">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>The Hopf fibration, one circle at a time</h3>
+        <p class="play-how">Every point of the little sphere owns a circle in three-dimensional space. Move the point and its circle moves. No two circles meet, and any two are linked. Go round a line of latitude and they sweep out a torus; head for the south pole and the circle opens into a straight line.</p>
+        <p class="play-read">&nbsp;</p>
+        <div class="play-ctl"><button class="toy-btn" data-do="clear">Clear</button></div>
+      </div>
+    </section>
+    <section class="play" id="play-torus">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>A torus turned in four dimensions</h3>
+        <p class="play-how">This torus really lives on the three-sphere in four-dimensional space; what you see is its shadow. Turn it there and the shadow swells, passes through infinity, and comes back with its inside and outside exchanged.</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><button class="toy-btn" data-do="quarter">Quarter turn</button><button class="toy-btn" data-do="reset">Reset</button></div>
+      </div>
+    </section>
+  </div>
+
   <h2>Holonomy playdough</h2>
 
   <p class="desc" style="color: var(--ink-soft);">Drag to rotate, or fling
@@ -52,6 +122,57 @@
 </main>
 
 <style>
+  /* ---------- figures gallery ---------- */
+  .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem calc(-1 * min(7.5rem, (100vw - 44rem) / 2 - 1.5rem)) 0; }
+  @media (max-width: 1000px) { .figs { margin-left: 0; margin-right: 0; grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .figs { grid-template-columns: 1fr; } }
+  .fig { margin: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-raised); overflow: hidden;
+         transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+  .fig:hover { border-color: var(--rule-strong); box-shadow: 0 14px 30px -18px rgba(40, 30, 20, 0.35); transform: translateY(-2px); }
+  .fig canvas { display: block; width: 100%; aspect-ratio: 1 / 1; cursor: grab; touch-action: pan-y; }
+  .fig figcaption { padding: 0.2rem 1rem 1rem; }
+  .fig figcaption b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12rem; color: var(--ink); transition: color 0.3s ease; }
+  .fig:hover figcaption b { color: var(--accent); }
+  .fig figcaption span { display: block; font-family: var(--sans); font-size: 0.78rem; line-height: 1.5; color: var(--ink-faint); margin-top: 0.25rem; }
+  .figs-note { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-faint); margin: 0.9rem 0 0; }
+
+  /* ---------- things to play with ---------- */
+  .plays { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.2rem calc(-1 * min(7.5rem, (100vw - 44rem) / 2 - 1.5rem)) 0; }
+  @media (max-width: 1000px) { .plays { margin-left: 0; margin-right: 0; } }
+  @media (max-width: 720px) { .plays { grid-template-columns: 1fr; } }
+  .play { margin: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-raised); overflow: hidden; display: flex; flex-direction: column;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+  .play:hover, .play:focus-within { border-color: var(--rule-strong); box-shadow: 0 14px 30px -18px rgba(40, 30, 20, 0.35); }
+  .play.wide { grid-column: 1 / -1; }
+  .play canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; outline: none; }
+  .play.wide canvas { aspect-ratio: 2.3 / 1; }
+  @media (max-width: 720px) { .play.wide canvas { aspect-ratio: 4 / 3; } }
+  #play-csf canvas { cursor: crosshair; touch-action: none; }
+  #play-film canvas, #play-neck canvas { touch-action: none; }
+  #play-hopf canvas { cursor: crosshair; touch-action: none; }
+  .play-body { padding: 0.35rem 1.1rem 1.05rem; border-top: 1px solid var(--rule); }
+  .play-body h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.22rem; color: var(--ink); margin: 0.55rem 0 0.2rem; }
+  .play-how { font-family: var(--sans); font-size: 0.8rem; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .play-read { font-family: var(--sans); font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); margin: 0.6rem 0 0; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+  .play-read b { color: var(--accent); font-weight: 600; }
+  .play-read span { color: var(--ink-faint); }
+  .play-note { font-family: var(--sans); font-size: 0.78rem; line-height: 1.5; color: var(--ink-faint); margin: 0.25rem 0 0; min-height: 3em; }
+  .play.wide .play-note { min-height: 1.5em; }
+  .play-ctl { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin: 0.7rem 0 0; }
+  .play-ctl label { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.04em; }
+  .play-slide { position: relative; flex: 1 1 9rem; min-width: 8rem; height: 1.6rem; display: flex; align-items: center; }
+  .play-slide input { -webkit-appearance: none; appearance: none; width: 100%; margin: 0; height: 1.6rem; background: none; cursor: pointer; }
+  .play-slide input::-webkit-slider-runnable-track { height: 2px; background: var(--rule-strong); border-radius: 2px; }
+  .play-slide input::-moz-range-track { height: 2px; background: var(--rule-strong); border-radius: 2px; }
+  .play-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper-raised); margin-top: -6px; box-shadow: 0 0 0 1px var(--accent); }
+  .play-slide input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper-raised); box-shadow: 0 0 0 1px var(--accent); }
+  .play-tries { position: absolute; left: 7px; right: 7px; bottom: -3px; height: 6px; pointer-events: none; }
+  .play-tries i { position: absolute; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; }
+  .play-tries i.pinch { background: var(--accent); }
+  .play-tries i.ok { box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+  .play-key { font-family: var(--sans); font-size: 0.72rem; color: var(--ink-faint); margin: 0.45rem 0 0; }
+  .play-key i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 0.3rem 0.05rem 0; vertical-align: middle; }
+  .play-key i.pinch { background: var(--accent); } .play-key i.ok { box-shadow: inset 0 0 0 1.5px var(--ink-soft); margin-left: 0.8rem; }
   .toy { margin: 1.2rem 0 0; }
   .toy canvas { display: block; margin: 0 auto; cursor: grab; max-width: 100%;
                 touch-action: none; }
@@ -580,6 +701,8 @@ setObject('sphere');
 })();
 </script>
 
+<script src="assets/gallery.js"></script>
+<script src="assets/toys.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
