@@ -24,7 +24,7 @@ const SITE = {
   sections: {
     research: true,   // "Research" section of the home page
     papers:   false,  // papers.html — switch on with your first preprint
-    notes:    true,   // "Writing & talks" section of the home page
+    notes:    true,   // "Writing, talks & video" section of the home page
     teaching: true,   // "Teaching" section of the home page
     cv:       true,   // cv.html
     misc:     true,   // misc.html — anything that fits nowhere else
