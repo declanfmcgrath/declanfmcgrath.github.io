@@ -1,3 +1,23 @@
+This repository holds the code and the content of declanmcgrath.com.
+Different parts are licensed differently.
+
+CODE: MIT License (full text below)
+  The HTML markup, CSS and JavaScript, including config.js, assets/site.js,
+  assets/style.css, assets/figures.js, assets/gallery.js and assets/toys.js.
+
+WRITING, THESIS AND SLIDES: Creative Commons Attribution 4.0 International
+(CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  The text written on the pages, files/msc-thesis.pdf and
+  files/special-holonomy-talk.pdf. You may share and adapt them for any
+  purpose if you give appropriate credit to Declan McGrath, link to the
+  licence, and indicate if changes were made.
+
+PHOTOGRAPH: all rights reserved
+  assets/portrait.jpg is Copyright (c) 2026 Declan McGrath and is not covered
+  by either licence above.
+
+-------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Declan McGrath
