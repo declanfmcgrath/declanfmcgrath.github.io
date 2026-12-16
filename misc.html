@@ -72,6 +72,27 @@
         <p class="play-key"><i class="pinch"></i>pinched<i class="ok"></i>survived</p>
       </div>
     </section>
+    <section class="play wide" id="play-plateau">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>Dip a wire in soap</h3>
+        <p class="play-how">Bend the wire, then dip it. The soap film pulls itself tight until no small change can reduce its area: a minimal surface, whose mean curvature is zero everywhere. Finding the least-area disc spanning a given wire is Plateau&rsquo;s problem, solved in general by Douglas and Rad&oacute; around 1930.</p>
+        <p class="play-key"><i class="hcurv"></i>mean curvature, glowing while the film moves</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><button class="toy-btn" data-do="dip">Dip in soap</button><button class="toy-btn" data-do="pop">Pop</button><button class="toy-btn" data-do="wire">New wire</button></div>
+      </div>
+    </section>
+    <section class="play wide" id="play-frame">
+      <canvas></canvas>
+      <div class="play-body">
+        <h3>Soap on a frame</h3>
+        <p class="play-how">Dip a wire frame and the film is no longer one smooth sheet. Sheets meet three at a time along lines, at 120&deg;, and those lines meet four at a time at points, at about 109.5&deg;. These are Plateau&rsquo;s laws, seen in experiments in the 1870s and proved by Jean Taylor in 1976: in Almgren&rsquo;s model of soap films, they are the only singularities there are. Here the arrangement of the sheets is the one real soap takes on each frame, set by hand; only their shape is computed.</p>
+        <p class="play-read">&nbsp;</p>
+        <p class="play-note"></p>
+        <div class="play-ctl"><span class="seg"><button class="on" data-frame="tetrahedron">Tetrahedron</button><button data-frame="prism">Prism</button><button data-frame="cube">Cube</button></span><button class="toy-btn" data-do="dip">Dip in soap</button><button class="toy-btn" data-do="pop">Pop</button></div>
+      </div>
+    </section>
   </div>
 
   <h2>Holonomy playdough</h2>
@@ -125,6 +146,8 @@
   .play.wide canvas { aspect-ratio: 2.3 / 1; }
   @media (max-width: 720px) { .play.wide canvas { aspect-ratio: 4 / 3; } }
   #play-csf canvas { cursor: crosshair; touch-action: none; }
+  #play-plateau canvas, #play-frame canvas { touch-action: none; }
+  #play-plateau .play-key i.hcurv { width: 22px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(150,185,215,0.5), var(--accent)); }
   #play-film canvas, #play-neck canvas { touch-action: none; }
   .play-body { padding: 0.35rem 1.1rem 1.05rem; border-top: 1px solid var(--rule); }
   .play-body h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.22rem; color: var(--ink); margin: 0.55rem 0 0.2rem; }
@@ -679,6 +702,8 @@ setObject('sphere');
 
 <script src="assets/gallery.js"></script>
 <script src="assets/toys.js"></script>
+<script src="assets/plateau.js"></script>
+<script src="assets/frame.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
