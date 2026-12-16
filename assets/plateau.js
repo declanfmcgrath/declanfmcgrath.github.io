@@ -12,6 +12,7 @@ var C = {}; function theme() { C.ink = hex('--ink'); C.soft = hex('--ink-soft');
 theme(); new MutationObserver(function () { theme(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 function css(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (a === undefined ? 1 : a.toFixed(3)) + ')'; }
 function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
 
 // ---------- the wire: radius R(t) and height h(t) through K handles, a smooth periodic interpolation ----------
 var K = 12, Q = [];
@@ -185,10 +186,23 @@ function size() {
   st.W = r.width; st.H = r.height; cv.width = Math.round(st.W * d); cv.height = Math.round(st.H * d); st.g.setTransform(d, 0, 0, d, 0, 0); paint();
 }
 var film = false, fresh = true, settled = false, A0 = 0, dragging = null, touched = false;
+// The level sets x_d = multiples of h on the film, by marching triangles; adds them to the current path.
+function contours(g, PX, d, h) {
+  tris.forEach(function (t) {
+    var v = [X[t[0]][d], X[t[1]][d], X[t[2]][d]], lo = Math.min(v[0], v[1], v[2]), hi = Math.max(v[0], v[1], v[2]);
+    for (var L = Math.ceil(lo / h) * h; L < hi; L += h) {
+      var pts = [];
+      for (var e = 0; e < 3; e++) {
+        var a = e, b = (e + 1) % 3;
+        if ((v[a] - L) * (v[b] - L) < 0) { var s0 = (L - v[a]) / (v[b] - v[a]), A = PX[t[a]], B = PX[t[b]]; pts.push([A[0] + (B[0] - A[0]) * s0, A[1] + (B[1] - A[1]) * s0]); }
+      }
+      if (pts.length === 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); }
+    }
+  });
+}
 function paint() {
   var g = st.g, Wd = st.W, Hd = st.H; if (!Wd) return; g.clearRect(0, 0, Wd, Hd);
   k = Math.min(Wd, Hd) * 0.4; cx = Wd / 2; cy = Hd / 2 + 8;
-  var light = [-0.45, 0.55, 0.7], ll = len(light); light = light.map(function (x) { return x / ll; });
   var cvx = convexShadow(), miss = nearMiss();   // is the wire convex seen from above? does it pass through itself?
   var Hm = 0;
   if (film) {
@@ -198,25 +212,26 @@ function paint() {
     list.forEach(function (o) {
       var t = o.t, n = cross(sub(X[t[1]], X[t[0]]), sub(X[t[2]], X[t[0]])), nl = len(n) || 1; n = n.map(function (x) { return x / nl; });
       var nv = [R[0][0] * n[0] + R[0][1] * n[1] + R[0][2] * n[2], R[1][0] * n[0] + R[1][1] * n[1] + R[1][2] * n[2], R[2][0] * n[0] + R[2][1] * n[1] + R[2][2] * n[2]];
-      var lam = Math.abs(dot(nv, light)), face = Math.abs(nv[2]);
-      // soap: a faint sheen whose tint drifts with the angle to the eye
-      var tint = [ [214, 150, 160], [150, 185, 215], [200, 190, 140] ], f = 1 - face, c;
-      c = f < 0.5 ? tint[0].map(function (x, i) { return x + (tint[1][i] - x) * f * 2; }) : tint[1].map(function (x, i) { return x + (tint[2][i] - x) * (f - 0.5) * 2; });
-      c = c.map(function (x) { return x * (0.72 + 0.35 * lam); });
+      // soap, drawn as on the other soap film: clear face-on, denser where seen edge-on, with a small highlight
+      var f = 1 - Math.abs(nv[2]), sp = Math.pow(Math.abs(nv[0] * -0.25 + nv[1] * 0.42 + nv[2] * 0.87), 40);
+      var c = mix(C.acc, [255, 255, 255], 0.55 * sp);
       // where the film is still curved on average, it glows in the accent colour; the glow fades as it settles
       var hc = 0, nh = 0; for (var e = 0; e < 3; e++) if (verts[t[e]].rho <= 0.86) { hc += HV[t[e]]; nh++; }   // the outer rows are left out: there the mesh, not the film, is curved
       var heat = glow * Math.pow(clamp((nh ? hc / nh : 0) / 0.45, 0, 1), 0.8);
       c = c.map(function (x, i) { return x + (C.acc[i] - x) * 0.9 * heat; });
-      var al = (C.dark ? 0.42 : 0.5) + 0.3 * heat;
-      g.fillStyle = css(c, al); g.strokeStyle = css(c, al); g.lineWidth = 0.4;
-      g.beginPath(); g.moveTo(PX[t[0]][0], PX[t[0]][1]); g.lineTo(PX[t[1]][0], PX[t[1]][1]); g.lineTo(PX[t[2]][0], PX[t[2]][1]); g.closePath(); g.fill(); g.stroke();
+      var al = 0.06 + 0.28 * Math.pow(f, 1.6) + 0.22 * sp + 0.3 * heat;
+      g.fillStyle = css(c, al); g.beginPath(); g.moveTo(PX[t[0]][0], PX[t[0]][1]); g.lineTo(PX[t[1]][0], PX[t[1]][1]); g.lineTo(PX[t[2]][0], PX[t[2]][1]); g.closePath(); g.fill();
     });
+    // a square grid seen from above, draped on the film: the level sets of x and y, which are harmonic on a minimal surface
+    g.strokeStyle = css(C.acc, 0.26); g.lineWidth = 0.7; g.beginPath();
+    contours(g, PX, 0, 0.16); contours(g, PX, 1, 0.16); g.stroke();
   }
   // the wire, thicker where it is nearer
   var N = 200, prev = P(wire(0));
   for (var i = 1; i <= N; i++) {
     var q = P(wire(TAU * i / N)), d = clamp(((prev[2] + q[2]) / 2 / k + 1.4) / 2.8, 0, 1);
-    g.strokeStyle = css(C.ink, 0.55 + 0.45 * d); g.lineWidth = 1.6 + 1.8 * d; g.lineCap = 'round';
+    // opaque, so the joins between segments do not show
+    g.strokeStyle = css(mix(C.ink, C.raised, 0.45 * (1 - d)), 1); g.lineWidth = 1.6 + 1.8 * d; g.lineCap = 'round';
     g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(q[0], q[1]); g.stroke(); prev = q;
   }
   if (miss) { var mp = P(miss.p); g.beginPath(); g.arc(mp[0], mp[1], 11, 0, TAU); g.strokeStyle = css(C.acc, 0.9); g.lineWidth = 1.5; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
