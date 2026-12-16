@@ -72,25 +72,6 @@
         <p class="play-key"><i class="pinch"></i>pinched<i class="ok"></i>survived</p>
       </div>
     </section>
-    <section class="play" id="play-hopf">
-      <canvas></canvas>
-      <div class="play-body">
-        <h3>The Hopf fibration, one circle at a time</h3>
-        <p class="play-how">Every point of the little sphere owns a circle in three-dimensional space. Move the point and its circle moves. No two circles meet, and any two are linked. Go round a line of latitude and they sweep out a torus; head for the south pole and the circle opens into a straight line.</p>
-        <p class="play-read">&nbsp;</p>
-        <div class="play-ctl"><button class="toy-btn" data-do="clear">Clear</button></div>
-      </div>
-    </section>
-    <section class="play" id="play-torus">
-      <canvas></canvas>
-      <div class="play-body">
-        <h3>A torus turned in four dimensions</h3>
-        <p class="play-how">This torus really lives on the three-sphere in four-dimensional space; what you see is its shadow. Turn it there and the shadow swells, passes through infinity, and comes back with its inside and outside exchanged.</p>
-        <p class="play-read">&nbsp;</p>
-        <p class="play-note"></p>
-        <div class="play-ctl"><button class="toy-btn" data-do="quarter">Quarter turn</button><button class="toy-btn" data-do="reset">Reset</button></div>
-      </div>
-    </section>
   </div>
 
   <h2>Holonomy playdough</h2>
@@ -145,7 +126,6 @@
   @media (max-width: 720px) { .play.wide canvas { aspect-ratio: 4 / 3; } }
   #play-csf canvas { cursor: crosshair; touch-action: none; }
   #play-film canvas, #play-neck canvas { touch-action: none; }
-  #play-hopf canvas { cursor: crosshair; touch-action: none; }
   .play-body { padding: 0.35rem 1.1rem 1.05rem; border-top: 1px solid var(--rule); }
   .play-body h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.22rem; color: var(--ink); margin: 0.55rem 0 0.2rem; }
   .play-how { font-family: var(--sans); font-size: 0.8rem; line-height: 1.55; color: var(--ink-soft); margin: 0; }
