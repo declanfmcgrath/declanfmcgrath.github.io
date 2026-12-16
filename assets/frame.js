@@ -20,6 +20,7 @@ function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 function len(a) { return Math.sqrt(dot(a, a)); }
 function unit(a) { var l = len(a) || 1; return mul(a, 1 / l); }
 function lerp(a, b, t) { return add(a, mul(sub(b, a), t)); }
+function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
 
 // ---------- the frames, and the film each one carries ----------
 // corners: frame vertices (fixed). joints: points where four junction lines meet (free), with a deliberately
@@ -240,26 +241,39 @@ function seg(g, a, b) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]
 function paint() {
   var g = st.g, Wd = st.W, Hd = st.H; if (!Wd) return; g.clearRect(0, 0, Wd, Hd);
   k = Math.min(Wd, Hd) * 0.34; cx = Wd / 2; cy = Hd / 2 - 4;
-  var light = unit([-0.45, 0.55, 0.7]), PX = X.map(P), items = [];
+  var PX = X.map(P), items = [];
   if (film) tris.forEach(function (t) { items.push({ kind: 0, t: t, z: (PX[t[0]][2] + PX[t[1]][2] + PX[t[2]][2]) / 3 }); });
   // the frame's wires and the junction lines are drawn segment by segment, sorted in with the sheets
   F.edges.forEach(function (e) { var c = curves['c' + e[0] + '>c' + e[1]]; for (var i = 0; i < N; i++) items.push({ kind: 1, a: c[i], b: c[i + 1], z: (PX[c[i]][2] + PX[c[i + 1]][2]) / 2 + 1e-3 }); });
+  if (film) sheetAt.forEach(function (g2) {     // each sheet's grid lines, every other one, parallel to each of its sides
+    var n = g2.n, fams = g2.tri ? 3 : 2;
+    for (var m = 2; m < n; m += 2) for (var fi = 0; fi < fams; fi++) {
+      var pts = [], i, j;
+      if (g2.tri) {
+        if (fi === 0) for (j = 0; j <= n - m; j++) pts.push(g2(m, j));
+        else if (fi === 1) for (i = 0; i <= n - m; i++) pts.push(g2(i, m));
+        else for (i = 0; i <= m; i++) pts.push(g2(i, m - i));
+      } else if (fi === 0) { for (j = 0; j <= n; j++) pts.push(g2(m, j)); }
+      else { for (i = 0; i <= n; i++) pts.push(g2(i, m)); }
+      for (var q = 0; q + 1 < pts.length; q++) items.push({ kind: 3, a: pts[q], b: pts[q + 1], z: (PX[pts[q]][2] + PX[pts[q + 1]][2]) / 2 + 5e-4 });
+    }
+  });
   if (film) lineCurves.forEach(function (c) { for (var i = 0; i < N; i++) items.push({ kind: 2, a: c[i], b: c[i + 1], z: (PX[c[i]][2] + PX[c[i + 1]][2]) / 2 + 1e-3 }); });
   items.sort(function (a, b) { return a.z - b.z; });
-  var tint = [[214, 150, 160], [150, 185, 215], [200, 190, 140]], al = C.dark ? 0.34 : 0.4;
   g.lineCap = 'round';
   items.forEach(function (o) {
     if (o.kind === 0) {
       var t = o.t, n = unit(cross(sub(X[t[1]], X[t[0]]), sub(X[t[2]], X[t[0]]))), nv = rot(n);
-      var lam = Math.abs(dot(nv, light)), f = 1 - Math.abs(nv[2]), c;
-      c = f < 0.5 ? tint[0].map(function (x, i) { return x + (tint[1][i] - x) * f * 2; }) : tint[1].map(function (x, i) { return x + (tint[2][i] - x) * (f - 0.5) * 2; });
-      c = c.map(function (x) { return x * (0.72 + 0.35 * lam); });
-      g.fillStyle = css(c, al); g.strokeStyle = css(c, al); g.lineWidth = 0.4;
-      g.beginPath(); g.moveTo(PX[t[0]][0], PX[t[0]][1]); g.lineTo(PX[t[1]][0], PX[t[1]][1]); g.lineTo(PX[t[2]][0], PX[t[2]][1]); g.closePath(); g.fill(); g.stroke();
+      // soap, as on the other films: clear face-on, denser where seen edge-on, with a small highlight
+      var f = 1 - Math.abs(nv[2]), sp = Math.pow(Math.abs(nv[0] * -0.25 + nv[1] * 0.42 + nv[2] * 0.87), 40);
+      g.fillStyle = css(mix(C.acc, [255, 255, 255], 0.55 * sp), 0.06 + 0.26 * Math.pow(f, 1.6) + 0.2 * sp);
+      g.beginPath(); g.moveTo(PX[t[0]][0], PX[t[0]][1]); g.lineTo(PX[t[1]][0], PX[t[1]][1]); g.lineTo(PX[t[2]][0], PX[t[2]][1]); g.closePath(); g.fill();
     } else if (o.kind === 1) {
       var d = clamp((o.z / k + 1.3) / 2.6, 0, 1);
       var ink = C.ink.map(function (x, i) { return x + (C.raised[i] - x) * 0.4 * (1 - d); });   // opaque, so the joins between segments do not show
       g.strokeStyle = css(ink, 1); g.lineWidth = 1.8 + 1.6 * d; seg(g, PX[o.a], PX[o.b]);
+    } else if (o.kind === 3) {
+      g.strokeStyle = css(C.acc, 0.22); g.lineWidth = 0.6; seg(g, PX[o.a], PX[o.b]);
     } else {
       g.strokeStyle = css(C.acc, 1); g.lineWidth = 1.8; seg(g, PX[o.a], PX[o.b]);
     }
