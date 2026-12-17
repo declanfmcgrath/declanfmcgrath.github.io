@@ -107,6 +107,8 @@
     const items = [];
     if (SITE.email)
       items.push(`<li><span class="label">Email</span><a href="mailto:${SITE.email}">${SITE.email}</a></li>`);
+    if (SITE.kcl)
+      items.push(`<li><span class="label">King&rsquo;s</span><a href="${SITE.kcl}">profile</a></li>`);
     if (SITE.arxiv)
       items.push(`<li><span class="label">arXiv</span><a href="${SITE.arxiv}">profile</a></li>`);
     if (SITE.linkedin)
