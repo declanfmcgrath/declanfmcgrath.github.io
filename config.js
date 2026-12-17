@@ -14,6 +14,7 @@ const SITE = {
   github: "declanfmcgrath",        // just the username
   arxiv: "",                        // e.g. "https://arxiv.org/a/mcgrath_d_1"
   linkedin: "",                     // full URL, or ""
+  kcl: "https://www.kcl.ac.uk/people/declan-mcgrath",   // King's staff profile, or ""
 
   // ------------------------------------------------------------
   //  Toggle sections on/off here. Set a section to false and it
