@@ -318,7 +318,7 @@ footer a:hover { color: var(--accent); }
   transform: translateY(-1px);
 }
 @media (max-width: 640px) {
-  .talk-row { flex-direction: column; gap: 0.9rem; }
+  .talk-row { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
   .talk-still { flex-basis: auto; width: 100%; max-width: 360px; }
 }
 
