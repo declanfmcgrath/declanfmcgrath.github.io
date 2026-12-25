@@ -461,7 +461,8 @@ function thin(P, max) {           // at most max points of a profile, always kee
       setD(d + 2 * drag.side * (dx * ax + dy * ay) / l2);
     } else { T.drag(dx, dy); paint(); }
   });
-  function up() { if (drag && !drag.side) T.release(); drag = null; cv.style.cursor = ''; paint(); }
+  function up(e) { if (drag && !drag.side && e.type === 'pointerup') T.release(); drag = null; cv.style.cursor = ''; paint(); }
+  cv.addEventListener('touchstart', function (e) { if (ringAt(local(cv, e.touches[0]))) e.preventDefault(); }, { passive: false });   // a finger on a ring pulls it; elsewhere a swipe up or down scrolls the page
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', function () { if (hover && !drag) { hover = 0; paint(); } });
   cv.addEventListener('dblclick', function () { T.reset(); paint(); });
@@ -546,7 +547,7 @@ function thin(P, max) {           // at most max points of a profile, always kee
   var st = stage(cv, function () { paint(); }); st.size();
   cv.addEventListener('pointerdown', function (e) { if (e.button) return; touched = true; T.grab(); drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
   cv.addEventListener('pointermove', function (e) { if (!drag) return; T.drag(e.clientX - drag[0], e.clientY - drag[1]); drag = [e.clientX, e.clientY]; if (!raf) paint(); });
-  function up() { if (drag) T.release(); drag = null; cv.style.cursor = ''; }
+  function up(e) { if (drag && e.type === 'pointerup') T.release(); drag = null; cv.style.cursor = ''; }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('dblclick', function () { T.reset(); if (!raf) paint(); });
 })();
