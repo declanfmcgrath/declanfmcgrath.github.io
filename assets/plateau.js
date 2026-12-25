@@ -269,15 +269,19 @@ function run() { loop(); }
 function dip() { film = true; fresh = true; settled = false; calm = 0; age = 0; dipFilm(); weights(); A0 = area(); lastA = A0; loop(); }
 // ---------- pointer: a handle moves in the plane of the screen; anywhere else turns the view, and a fling leaves it spinning ----------
 function local(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+var REACH = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 22 : 14;   // a finger needs more room than a mouse
+cv.addEventListener('touchstart', function (e) {   // a finger on a handle bends the wire; elsewhere a swipe up or down scrolls the page
+  var p = local(e.touches[0]); for (var i = 0; i < K; i++) { var h = P(Q[i]); if (Math.hypot(h[0] - p[0], h[1] - p[1]) < REACH) { e.preventDefault(); return; } }
+}, { passive: false });
 cv.addEventListener('pointerdown', function (e) {
   if (e.button) return; touched = true; spinning = false; vel = [0, 0]; var p = local(e), best = null;
-  for (var i = 0; i < K; i++) { var h = P(Q[i]), d = Math.hypot(h[0] - p[0], h[1] - p[1]); if (d < 14 && (!best || d < best.d)) best = { i: i, d: d }; }
+  for (var i = 0; i < K; i++) { var h = P(Q[i]), d = Math.hypot(h[0] - p[0], h[1] - p[1]); if (d < REACH && (!best || d < best.d)) best = { i: i, d: d }; }
   dragging = best ? { i: best.i, p: p } : { view: true, p: p }; cv.setPointerCapture(e.pointerId); cv.style.cursor = best ? 'move' : 'grabbing';
 });
 cv.addEventListener('pointermove', function (e) {
   if (!dragging) {             // show what a press would grab
     var p0 = local(e), over = false;
-    for (var j = 0; j < K; j++) { var hh = P(Q[j]); if (Math.hypot(hh[0] - p0[0], hh[1] - p0[1]) < 14) over = true; }
+    for (var j = 0; j < K; j++) { var hh = P(Q[j]); if (Math.hypot(hh[0] - p0[0], hh[1] - p0[1]) < REACH) over = true; }
     cv.style.cursor = over ? 'move' : 'grab'; return;
   }
   var p = local(e), dx = p[0] - dragging.p[0], dy = p[1] - dragging.p[1]; dragging.p = p;
@@ -287,8 +291,8 @@ cv.addEventListener('pointermove', function (e) {
   if (!wireOK()) { Q[dragging.i] = was; return; }          // the wire resists being kinked
   if (film) { fresh = false; setBoundary(); settled = false; calm = 0; age = 0; loop(); } else paint();
 });
-function up() {
-  if (dragging && dragging.view && performance.now() - moved < 90 && Math.hypot(vel[0], vel[1]) > 0.004) { spinning = true; loop(); }
+function up(e) {
+  if (dragging && dragging.view && e.type === 'pointerup' && performance.now() - moved < 90 && Math.hypot(vel[0], vel[1]) > 0.004) { spinning = true; loop(); }
   dragging = null; cv.style.cursor = 'grab'; paint();
 }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
