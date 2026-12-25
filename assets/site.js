@@ -7,11 +7,11 @@
   const NAV_ITEMS = [
     { key: "home",     label: "About",           anchor: "top", always: true },
     { key: "research", label: "Research",        anchor: "research" },
-    { key: "notes",    label: "Writing, Talks & Video", anchor: "writing" },
+    { key: "notes",    label: "Talks",           anchor: "writing" },
     { key: "teaching", label: "Teaching",        anchor: "teaching" },
     { key: "papers",   label: "Papers",          href: "papers.html" },
     { key: "cv",       label: "CV",              href: "cv.html" },
-    { key: "misc",     label: "Misc",            href: "misc.html" },
+    { key: "misc",     label: "Geometry",        href: "misc.html" },
   ];
 
   const page = document.body.dataset.page || "home";
