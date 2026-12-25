@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Misc — Declan McGrath</title>
+  <title>Geometry &middot; Declan McGrath</title>
+  <meta name="description" content="Holonomy on playdough, soap films, and curves and surfaces that shrink.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://declanmcgrath.com/misc.html">
+  <meta property="og:title" content="Geometry &middot; Declan McGrath">
+  <meta property="og:description" content="Holonomy on playdough, soap films, and curves and surfaces that shrink.">
+  <meta property="og:image" content="https://declanmcgrath.com/assets/card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,8 +21,7 @@
 
 <main class="wrap">
 
-  <h1>Misc</h1>
-  <p class="lede">Odds and ends.</p>
+  <h1>Geometry</h1>
 
   <!-- Template for an entry — copy, uncomment and edit:
 
@@ -27,18 +33,32 @@
 
   -->
 
-  <h2>Figures</h2>
+  <h2 id="playdough">Holonomy playdough</h2>
+  <p class="desc">Carry an arrow around the loop without turning it, and it comes
+    back rotated. That rotation is the loop&rsquo;s <em>holonomy</em>, and it
+    measures the curvature inside.</p>
 
-  <div class="figs" id="figs">
-    <figure class="fig" data-k="geodesic"><canvas></canvas><figcaption><b>Ellipsoid geodesic</b><span>A single geodesic on an ellipsoid with three different axes. It never closes up; it weaves a belt between two lines of curvature.</span></figcaption></figure>
-    <figure class="fig" data-k="costa"><canvas></canvas><figcaption><b>Costa’s surface</b><span>A complete embedded minimal surface with the shape of a torus and three ends.</span></figcaption></figure>
-    <figure class="fig" data-k="hopf"><canvas></canvas><figcaption><b>Hopf fibration</b><span>The three-sphere, filled by circles. Any two of them are linked.</span></figcaption></figure>
-    <figure class="fig" data-k="enneper"><canvas></canvas><figcaption><b>Enneper’s surface</b><span>A minimal surface given by cubic polynomials, unfurling until it passes through itself.</span></figcaption></figure>
-    <figure class="fig" data-k="helicoid"><canvas></canvas><figcaption><b>Helicoid ↔ catenoid</b><span>One bends into the other without stretching, and every surface on the way is minimal.</span></figcaption></figure>
-    <figure class="fig" data-k="csf"><canvas></canvas><figcaption><b>Curve shortening flow</b><span>A curve moving by its curvature, with time drawn as height. It rounds off and shrinks to a point.</span></figcaption></figure>
+  <p class="desc" style="color: var(--ink-soft);">Drag to rotate, or fling
+    it to leave it spinning. Drag the circled vertices to reshape the loop.
+    In <em>sculpt</em> mode, drag the surface outward or inward to model it
+    like clay.</p>
+
+  <div class="toy">
+    <div class="toy-row">
+      <span class="seg" id="seg-obj">
+        <button data-obj="sphere" class="on">sphere</button><button data-obj="torus">torus</button>
+      </span>
+      <span class="seg" id="seg-mode">
+        <button data-mode="rotate" class="on">rotate / loop</button><button data-mode="sculpt">sculpt</button>
+      </span>
+    </div>
+    <div class="toy-row" id="preset-row"></div>
+    <p class="toy-caption" style="margin-top: 0.9rem">Signed rotation on return: <b>&ndash;</b></p>
+    <canvas id="toy-c"></canvas>
+    <p class="toy-caption"><span id="cap-text"></span></p>
   </div>
 
-  <div class="plays">
+  <div class="plays" style="margin-top: 3rem">
     <section class="play wide" id="play-csf">
       <canvas></canvas>
       <div class="play-body">
@@ -95,31 +115,22 @@
     </section>
   </div>
 
-  <h2>Holonomy playdough</h2>
+  <h2>Figures</h2>
 
-  <p class="desc" style="color: var(--ink-soft);">Drag to rotate, or fling
-    it to leave it spinning. Drag the circled vertices to reshape the loop.
-    In <em>sculpt</em> mode, drag the surface outward or inward to model it
-    like clay.</p>
-
-  <div class="toy">
-    <div class="toy-row">
-      <span class="seg" id="seg-obj">
-        <button data-obj="sphere" class="on">sphere</button><button data-obj="torus">torus</button>
-      </span>
-      <span class="seg" id="seg-mode">
-        <button data-mode="rotate" class="on">rotate / loop</button><button data-mode="sculpt">sculpt</button>
-      </span>
-    </div>
-    <div class="toy-row" id="preset-row"></div>
-    <canvas id="toy-c"></canvas>
-    <p class="toy-caption">Signed rotation on return: <b>&ndash;</b><br>
-      <span id="cap-text"></span></p>
+  <div class="figs" id="figs">
+    <figure class="fig" data-k="geodesic"><canvas></canvas><figcaption><b>Ellipsoid geodesic</b><span>A single geodesic on an ellipsoid with three different axes. It never closes up; it weaves a belt between two lines of curvature.</span></figcaption></figure>
+    <figure class="fig" data-k="costa"><canvas></canvas><figcaption><b>Costa’s surface</b><span>A complete embedded minimal surface with the shape of a torus and three ends.</span></figcaption></figure>
+    <figure class="fig" data-k="hopf"><canvas></canvas><figcaption><b>Hopf fibration</b><span>The three-sphere, filled by circles. Any two of them are linked.</span></figcaption></figure>
+    <figure class="fig" data-k="enneper"><canvas></canvas><figcaption><b>Enneper’s surface</b><span>A minimal surface given by cubic polynomials, unfurling until it passes through itself.</span></figcaption></figure>
+    <figure class="fig" data-k="helicoid"><canvas></canvas><figcaption><b>Helicoid ↔ catenoid</b><span>One bends into the other without stretching, and every surface on the way is minimal.</span></figcaption></figure>
+    <figure class="fig" data-k="csf"><canvas></canvas><figcaption><b>Curve shortening flow</b><span>A curve moving by its curvature, with time drawn as height. It rounds off and shrinks to a point.</span></figcaption></figure>
   </div>
 
 </main>
 
 <style>
+  h2[id], .play[id] { scroll-margin-top: 6.5rem; }   /* clears the pinned header */
+
   /* ---------- figures gallery ---------- */
   .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem calc(-1 * min(7.5rem, (100vw - 44rem) / 2 - 1.5rem)) 0; }
   @media (max-width: 1000px) { .figs { margin-left: 0; margin-right: 0; grid-template-columns: repeat(2, 1fr); } }
@@ -146,9 +157,7 @@
   .play.wide canvas { aspect-ratio: 2.3 / 1; }
   @media (max-width: 720px) { .play.wide canvas { aspect-ratio: 4 / 3; } }
   #play-csf canvas { cursor: crosshair; touch-action: none; }
-  #play-plateau canvas, #play-frame canvas { touch-action: none; }
   #play-plateau .play-key i.hcurv { width: 22px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 15%, transparent), var(--accent)); }
-  #play-film canvas, #play-neck canvas { touch-action: none; }
   .play-body { padding: 0.35rem 1.1rem 1.05rem; border-top: 1px solid var(--rule); }
   .play-body h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.22rem; color: var(--ink); margin: 0.55rem 0 0.2rem; }
   .play-how { font-family: var(--sans); font-size: 0.8rem; line-height: 1.55; color: var(--ink-soft); margin: 0; }
@@ -174,7 +183,7 @@
   .play-key i.pinch { background: var(--accent); } .play-key i.ok { box-shadow: inset 0 0 0 1.5px var(--ink-soft); margin-left: 0.8rem; }
   .toy { margin: 1.2rem 0 0; }
   .toy canvas { display: block; margin: 0 auto; cursor: grab; max-width: 100%;
-                touch-action: none; }
+                touch-action: pan-y; }
   .toy-row { display: flex; gap: 1.1rem; flex-wrap: wrap; justify-content: center;
              align-items: center; margin: 0 0 0.55rem; }
   .seg { display: inline-flex; border: 1px solid var(--rule-strong);
@@ -205,10 +214,17 @@
 <script>
 (function(){
 const cv=document.getElementById('toy-c'), ctx=cv.getContext('2d');
-const W=620, H=540, dpr=Math.min(2,window.devicePixelRatio||1);
-cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
-ctx.scale(dpr,dpr);
-const CX=W/2, CY=H/2;
+const H=540, CY=H/2, dpr=Math.min(2,window.devicePixelRatio||1);
+let W=620, CX=W/2, K=1;                 // K < 1 on a narrow screen: a smaller picture, not a squashed one
+function fit(){
+  const w=Math.min(620,cv.parentNode.clientWidth);
+  K=Math.min(1,w/430); W=w/K; CX=W/2;
+  cv.width=Math.round(w*dpr); cv.height=Math.round(H*K*dpr);
+  cv.style.width=w+'px'; cv.style.height=H*K+'px';
+  ctx.setTransform(dpr*K,0,0,dpr*K,0,0);
+}
+fit();
+function at(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/K,(e.clientY-r.top)/K];}
 
 // ---------- palette ----------
 function isDark(){
@@ -588,17 +604,18 @@ document.querySelectorAll('#seg-mode button').forEach(function(b){
   b.onclick=function(){setMode(b.dataset.mode);};
 });
 
+const REACH=matchMedia('(pointer: coarse)').matches?26:16;   // a finger needs more room than a mouse
 function pickVertex(x,y){
+  let best=-1, bd=REACH/K;
   for(let k=0;k<G.V.length;k++){
-    const s2=proj(G.surf(G.V[k]));
-    if(frontC(G.V[k])&&Math.hypot(s2[0]-x,s2[1]-y)<16)return k;
+    const s2=proj(G.surf(G.V[k])), d=Math.hypot(s2[0]-x,s2[1]-y);
+    if(d<bd&&frontC(G.V[k])){best=k;bd=d;}
   }
-  return -1;
+  return best;
 }
 cv.addEventListener('pointerdown',function(e){
   spinning=false; vel=[0,0];
-  const rect=cv.getBoundingClientRect();
-  const x=e.clientX-rect.left, y=e.clientY-rect.top;
+  const p=at(e), x=p[0], y=p[1];
   if(mode==='rotate'){
     const k=pickVertex(x,y);
     drag=k>=0?{type:'vertex',k:k}:{type:'view'};
@@ -617,20 +634,19 @@ cv.addEventListener('pointerdown',function(e){
 cv.addEventListener('pointermove',function(e){
   if(!drag){
     if(mode==='rotate'){
-      const rect=cv.getBoundingClientRect();
-      cv.style.cursor=pickVertex(e.clientX-rect.left,e.clientY-rect.top)>=0?'pointer':'grab';
+      const p=at(e);
+      cv.style.cursor=pickVertex(p[0],p[1])>=0?'pointer':'grab';
     }
     return;
   }
-  const rect=cv.getBoundingClientRect();
-  const dxp=e.clientX-last[0], dyp=e.clientY-last[1];
+  const p=at(e), dxp=(e.clientX-last[0])/K, dyp=(e.clientY-last[1])/K;
   if(drag.type==='view'){
     const dx=dxp/G.SC, dy=dyp/G.SC;
     Rv=matMul(rotX(dy),Rv);
     Rv=matMul(Rv,rotZ(dx));
     vel=[0.8*vel[0]+0.2*dx, 0.8*vel[1]+0.2*dy];
   }else if(drag.type==='vertex'){
-    const c=G.raycast((e.clientX-rect.left-CX)/G.SC,(CY-(e.clientY-rect.top))/G.SC);
+    const c=G.raycast((p[0]-CX)/G.SC,(CY-p[1])/G.SC);
     if(c)G.V[drag.k]=G.nearTo(c,G.V[drag.k]);
   }else if(drag.type==='sculpt'&&sculptBump){
     const cc=sculptBump.c?sculptBump.c:[sculptBump.th,sculptBump.ph];
@@ -647,6 +663,15 @@ cv.addEventListener('pointerup',function(e){
     spinning=true; requestAnimationFrame(spin);
   }
   drag=null; sculptBump=null;
+});
+cv.addEventListener('pointercancel',function(){drag=null; sculptBump=null;});
+// On a touch screen a swipe up or down scrolls the page, unless the finger is on a point or on the clay.
+cv.addEventListener('touchstart',function(e){
+  const p=at(e.touches[0]);
+  if(mode==='sculpt'?G.raycast((p[0]-CX)/G.SC,(CY-p[1])/G.SC):pickVertex(p[0],p[1])>=0)e.preventDefault();
+},{passive:false});
+window.addEventListener('resize',function(){
+  if(Math.abs(Math.min(620,cv.parentNode.clientWidth)-parseFloat(cv.style.width))>0.5){fit(); render();}
 });
 function spin(){
   if(!spinning)return;
