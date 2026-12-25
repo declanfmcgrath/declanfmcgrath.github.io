@@ -318,7 +318,7 @@ cv.addEventListener('pointermove', function (e) {
   var p = local(e), dx = p[0] - dragging.p[0], dy = p[1] - dragging.p[1]; dragging.p = p;
   var ax = dx / k, ay = dy / k; turn(ax, ay); vel = [0.8 * vel[0] + 0.2 * ax, 0.8 * vel[1] + 0.2 * ay]; moved = performance.now(); paint();
 });
-function up() { if (dragging && performance.now() - moved < 90 && Math.hypot(vel[0], vel[1]) > 0.004) { spinning = true; loop(); } dragging = null; cv.style.cursor = 'grab'; paint(); }
+function up(e) { if (dragging && e.type === 'pointerup' && performance.now() - moved < 90 && Math.hypot(vel[0], vel[1]) > 0.004) { spinning = true; loop(); } dragging = null; cv.style.cursor = 'grab'; paint(); }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('dblclick', function () { spinning = false; home(); paint(); });
 var segBtns = root.querySelectorAll('[data-frame]');
